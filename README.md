@@ -4,6 +4,8 @@
 
 A calculator in the chat that thinks in stacks and shulker boxes.
 
+![Screenshot](docs/screenshot.png)
+
 ## What it does
 
 - `/calc 12*64+5` answers 773 and says it is 12 stacks + 5.
