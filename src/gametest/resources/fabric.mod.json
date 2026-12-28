@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "stack-math-test",
+  "version": "1.0.0",
+  "name": "Stack Math play test",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "io.github.wkeremtech.stackmath.test.PlayTest"
+    ]
+  },
+  "depends": {
+    "stack-math": "*"
+  }
+}

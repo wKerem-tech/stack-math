@@ -1,0 +1,9 @@
+{
+  "stack-math.stacks": "%s stacks",
+  "stack-math.boxes": "%s shulker boxes",
+  "stack-math.copy": "Click to copy",
+  "stack-math.bad": "I do not understand \"%s\"",
+  "stack-math.zero": "Cannot divide by zero",
+  "stack-math.open": "A bracket is missing",
+  "stack-math.big": "That number is too big for me"
+}

@@ -1,0 +1,9 @@
+{
+  "stack-math.stacks": "%s deste",
+  "stack-math.boxes": "%s shulker kutusu",
+  "stack-math.copy": "Kopyalamak için tıkla",
+  "stack-math.bad": "\"%s\" kısmını anlamadım",
+  "stack-math.zero": "Sıfıra bölünmez",
+  "stack-math.open": "Bir parantez eksik",
+  "stack-math.big": "Bu sayı benim için çok büyük"
+}
