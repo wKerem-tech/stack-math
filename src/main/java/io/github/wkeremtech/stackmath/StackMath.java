@@ -35,6 +35,7 @@ public final class StackMath implements ClientModInitializer {
     }
 
     private static Component answer(String text) {
+        String asked = text.strip();
         int size = Calculator.STACK;
         Matcher of = OF.matcher(text);
         if (of.matches() && Integer.parseInt(of.group(2)) > 0) {
@@ -44,11 +45,11 @@ public final class StackMath implements ClientModInitializer {
         double value = Calculator.solve(text, last);
         last = value;
         String shown = Calculator.show(value);
-        MutableComponent out = Component.literal(text.strip() + " = ").withColor(0xA8A8A8).append(Component.literal(shown).withColor(0x7CE06A));
+        MutableComponent out = Component.literal(asked + " = ").withColor(0xA8A8A8).append(Component.literal(shown).withColor(0x7CE06A));
         // Items come in whole numbers.
         if (value >= size && value == Math.rint(value)) {
             long count = (long) value;
-            out.append(Component.literal("  =  ").withColor(0xA8A8A8)).append(Component.translatable("stack-math.stacks", split(count, size)).withColor(0xFFD866));
+            out.append(Component.literal("  =  ").withColor(0xA8A8A8)).append(stacks(count, size).withColor(0xFFD866));
             long box = 27L * size;
             if (count >= box) {
                 out.append(Component.literal("  =  ").withColor(0xA8A8A8))
@@ -59,8 +60,9 @@ public final class StackMath implements ClientModInitializer {
                 .withHoverEvent(new HoverEvent.ShowText(Component.translatable("stack-math.copy"))));
     }
 
-    /** "12 + 5" for twelve stacks and five items, "12" when it comes out even. */
-    static String split(long count, int size) {
-        return count % size == 0 ? String.valueOf(count / size) : count / size + " + " + count % size;
+    /** "12 stacks + 5", or "12 stacks" when it comes out even. */
+    private static MutableComponent stacks(long count, int size) {
+        MutableComponent stacks = Component.translatable("stack-math.stacks", count / size);
+        return count % size == 0 ? stacks : stacks.append(" + " + count % size);
     }
 }
